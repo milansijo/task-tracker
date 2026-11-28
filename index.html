@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Track tasks and their due dates on a local Kanban board.">
+    <title>Mini Task Tracker</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="workspace">
+      <div class="workspace-rail">
+        <header class="page-header">
+          <div class="page-title">
+            <span class="app-mark" aria-hidden="true"></span>
+            <h1>Mini Task <span>Tracker</span></h1>
+          </div>
+          <time id="today" class="today"></time>
+        </header>
+        <section class="composer" aria-labelledby="new-task-heading">
+          <h2 id="new-task-heading">New task</h2>
+          <form id="task-form">
+            <div class="field">
+              <label for="task-title">Task title</label>
+              <input id="task-title" name="title" type="text" placeholder="e.g. Review the draft" required>
+            </div>
+            <div class="field">
+              <label for="task-date">Due date</label>
+              <input id="task-date" name="dueDate" type="date" min="0001-01-01" max="9999-12-31" required>
+            </div>
+            <div class="field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option value="none">No priority</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="task-section" aria-labelledby="tasks-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="tasks-heading">Board</h2>
+            <p id="drag-hint" class="drag-hint">Drag cards between columns</p>
+          </div>
+          <p id="pending-count" class="pending-count" role="status"></p>
+        </div>
+        <p id="storage-message" class="storage-message" role="alert" hidden></p>
+        <div class="board-toolbar">
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="pending" aria-pressed="false">Pending</button>
+            <button type="button" data-filter="in-progress" aria-pressed="false">In progress</button>
+            <button type="button" data-filter="done" aria-pressed="false">Done</button>
+          </div>
+          <div class="board-tools">
+            <div class="search-field">
+              <input id="task-search" class="task-search" type="search" aria-label="Filter by title" placeholder="Filter by title" aria-controls="task-board">
+            </div>
+            <select id="priority-filter" class="priority-filter" aria-label="Filter by priority" aria-controls="task-board">
+              <option value="all">All priorities</option>
+              <option value="high">High priority</option>
+              <option value="medium">Medium priority</option>
+              <option value="low">Low priority</option>
+              <option value="none">No priority</option>
+            </select>
+          </div>
+        </div>
+        <p id="search-status" class="visually-hidden" role="status"></p>
+        <div id="undo-notice" class="undo-notice" hidden>
+          <p>Task deleted.</p>
+          <button id="undo-button" type="button">Undo</button>
+        </div>
+        <div id="task-board" class="task-board" data-view="all">
+          <section class="task-column" data-column="pending" aria-labelledby="pending-heading">
+            <h3 id="pending-heading">Pending</h3>
+            <ul class="task-list" role="list" aria-label="Pending tasks"></ul>
+            <p class="empty-state"></p>
+          </section>
+          <section class="task-column" data-column="in-progress" aria-labelledby="progress-heading">
+            <h3 id="progress-heading">In progress</h3>
+            <ul class="task-list" role="list" aria-label="Tasks in progress"></ul>
+            <p class="empty-state"></p>
+          </section>
+          <section class="task-column" data-column="done" aria-labelledby="done-heading">
+            <h3 id="done-heading">Done</h3>
+            <ul class="task-list" role="list" aria-label="Completed tasks"></ul>
+            <p class="empty-state"></p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <template id="task-template">
+      <li class="task">
+        <span class="drag-handle" aria-hidden="true"></span>
+        <label class="task-toggle"><input class="task-checkbox" type="checkbox"></label>
+        <div class="task-content">
+          <span class="task-title"></span>
+          <div class="task-details">
+            <time class="task-date"></time>
+            <span class="date-status" hidden></span>
+            <select class="card-priority">
+              <option value="none">No priority</option>
+              <option value="low">Low priority</option>
+              <option value="medium">Medium priority</option>
+              <option value="high">High priority</option>
+            </select>
+          </div>
+          <div class="task-actions">
+            <select class="task-move">
+              <option value="" selected disabled>Move to…</option>
+              <option value="pending">Pending</option>
+              <option value="in-progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+            <button class="delete-button" type="button">Delete</button>
+          </div>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
