@@ -30,6 +30,10 @@ The header date and due-date labels follow your device's local calendar. The bro
 
 See the [PRD](prd.md#browser-smoke-test) for the full browser checklist.
 
+## AI prompts
+
+The prompts used to plan, build, and test the tracker are recorded in [prompts.md](prompts.md).
+
 ## Project files
 
 - [index.html](index.html) defines the form, filters, columns, and card template.
