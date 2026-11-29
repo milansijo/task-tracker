@@ -32,7 +32,7 @@ See the [PRD](prd.md#browser-smoke-test) for the full browser checklist.
 
 ## AI prompts
 
-The prompts used to plan, build, and test the tracker are recorded in [prompts.md](prompts.md).
+The prompts used to plan, build, and test the tracker are recorded in [prompts.md](prompts.md) and this project was built using codex.
 
 ## Project files
 
